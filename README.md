@@ -82,6 +82,10 @@ Furnace's demo songs are **not** GPL (all rights reserved by their authors). The
 are only served by the dev server from the local checkout and never bundled. The build
 ships only the songs in `demos/`.
 
+The register logs in `demos/vgz/` are recordings of music from commercial games. They are
+not under the GPL either: the music belongs to its composers and publishers, and is here
+only to show the VGM import. Rights holders: open an issue and it is removed.
+
 ## VGM import and Chip 3D
 
 - **File → Import VGM / S98** (or drop a `.vgm`, `.vgz`, `.s98`): a YM2203 / YM2608 register log is
