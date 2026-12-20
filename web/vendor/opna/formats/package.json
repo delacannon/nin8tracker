@@ -1,0 +1,29 @@
+{
+  "name": "@opna/formats",
+  "version": "1.0.0",
+  "description": "Parsers for VGM, VGZ and S98 register logs of the YM2608 (OPNA), YM2203 (OPN) and AY/PSG",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "keywords": [
+    "vgm",
+    "vgz",
+    "s98",
+    "ym2608",
+    "opna",
+    "ym2203",
+    "chiptune"
+  ]
+}

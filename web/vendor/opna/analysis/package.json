@@ -1,0 +1,33 @@
+{
+  "name": "@opna/analysis",
+  "version": "1.0.0",
+  "description": "Extracts FM voices, SSG instruments and ADPCM samples from YM2608 (OPNA) register logs, estimates tempo, and exports PMD/MUCOM88 text, WAV and ZIP",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "keywords": [
+    "ym2608",
+    "opna",
+    "fm",
+    "pmd",
+    "mucom88",
+    "vgm",
+    "chiptune"
+  ],
+  "peerDependencies": {
+    "@opna/formats": "^1.0.0",
+    "@opna/worklet": "^1.0.0"
+  }
+}

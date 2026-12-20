@@ -1,0 +1,34 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index acd0475..af1c41b 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1122,7 +1122,13 @@ if (WITH_LOCALE)
+   endif()
+ endif()
+ 
+-set(USED_SOURCES ${ENGINE_SOURCES} ${AUDIO_SOURCES} ${CLI_SOURCES} src/main.cpp)
++if (EMSCRIPTEN AND FURNACE_WEB_BRIDGE)
++  # Furnace Web: headless engine + JS bridge instead of the CLI entry point
++  set(USED_SOURCES ${ENGINE_SOURCES} ${AUDIO_SOURCES} ${FURNACE_WEB_BRIDGE})
++  list(APPEND DEPENDENCIES_INCLUDE_DIRS src)
++else()
++  set(USED_SOURCES ${ENGINE_SOURCES} ${AUDIO_SOURCES} ${CLI_SOURCES} src/main.cpp)
++endif()
+ 
+ if (USE_BACKWARD)
+   list(APPEND USED_SOURCES src/backtrace.cpp)
+diff --git a/src/log.cpp b/src/log.cpp
+index 696e5d2..6ba4adf 100644
+--- a/src/log.cpp
++++ b/src/log.cpp
+@@ -191,6 +191,10 @@ void _logFileThread() {
+ }
+ 
+ bool startLogFile(const char* path) {
++#ifdef __EMSCRIPTEN__
++  // Furnace Web: no threads, no log file
++  return false;
++#endif
+   if (logFileAvail) return true;
+ 
+   // rotate log file if possible
