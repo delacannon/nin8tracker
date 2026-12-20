@@ -6,6 +6,20 @@ Not affiliated with tildearrow.
 
 **Live:** https://delacannon.github.io/nin8tracker/
 
+![Pattern editor](docs/img/pattern.png)
+
+| Start screen | Instruments | Chip 3D |
+| --- | --- | --- |
+| ![Start screen](docs/img/home.png) | ![Instrument list](docs/img/instruments.png) | ![Chip 3D drawer](docs/img/chip3d.png) |
+
+## Tutorial
+
+[![Tutorial video: writing a first song, 10 minutes](docs/img/tutorial.jpg)](https://delacannon.github.io/nin8tracker/tutorial.mp4)
+
+▶ [Watch the tutorial](https://delacannon.github.io/nin8tracker/tutorial.mp4) (10 min, 1080p): a first song from an
+empty project. Subtitles (`.srt`) are with the video in the
+[releases](https://github.com/delacannon/nin8tracker/releases).
+
 ## Features
 
 - Play Furnace / DefleMask / tracker module files (drag & drop or File > Open)
@@ -20,6 +34,7 @@ Not affiliated with tildearrow.
 - Exports: .fur, .wav (offline render), .vgm, .dmf, text, command stream
 - Operator macros (TL, AR, MULT… per operator), samples from audio files for the ADPCM-B channel
 - New songs for YM2608 / YM2203, also with extended channel 3
+- Demos menu with the songs of `demos/`
 - Start screen with recent projects: every song opened or made is kept in the browser
   (IndexedDB) and edits are stored as they are made; click the logo to go back to it
 - Settings stored in localStorage
@@ -30,6 +45,7 @@ Not affiliated with tildearrow.
 - `emsdk/` – Emscripten SDK
 - `wasm/bridge.cpp` – C API over `DivEngine` (load, play, render, pattern data)
 - `wasm/build.sh` – builds `furnace.js` + `furnace.wasm` into `web/src/engine/wasm/`
+- `demos/` – demo songs published with the app (Demos menu): one folder per group
 - `web/` – Vite + React + TypeScript app
   - `src/engine/worker.ts` – runs the engine in a Web Worker, renders audio ahead
   - `src/engine/playerWorklet.js` – AudioWorklet that plays the rendered chunks
@@ -63,7 +79,8 @@ GPL-2.0-or-later, same as Furnace (see `LICENSE`). If you host this, publish the
 source of this repo, including `wasm/` and the patch.
 
 Furnace's demo songs are **not** GPL (all rights reserved by their authors). They
-are only served by the dev server from the local checkout and never bundled.
+are only served by the dev server from the local checkout and never bundled. The build
+ships only the songs in `demos/`.
 
 ## VGM import and Chip 3D
 
@@ -80,3 +97,6 @@ and `@opna/worklet` packages, vendored as builds in `web/vendor/opna/`; the scen
 
 Pushes to `main` build `web/` and publish it to GitHub Pages (`.github/workflows/pages.yml`):
 https://delacannon.github.io/nin8tracker/
+
+The tutorial video is not in git: the workflow takes it from the release named by
+`TUTORIAL_RELEASE` and serves it as `tutorial.mp4`.

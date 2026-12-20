@@ -35,6 +35,11 @@ jobs:
       - run: pnpm build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
+      - name: Tutorial video (release asset)
+        run: gh release download "$TUTORIAL_RELEASE" --repo "$GITHUB_REPOSITORY" --pattern nin8tracker-tutorial.mp4 --output dist/tutorial.mp4
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TUTORIAL_RELEASE: v1.0.1
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist

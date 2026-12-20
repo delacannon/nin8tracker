@@ -6,9 +6,9 @@ import { useSettings } from '../engine/settings'
 type DemoIndex = Record<string, string[]>
 
 /** demo folders with OPN / OPNA (PC-88 / PC-98) songs, and the local register logs; the rest show with "All chip types" */
-const OPN_DEMO_FOLDERS = ['pc98', 'pc88', 'vgz', 'vgm', 's98']
+const OPN_DEMO_FOLDERS = ['songs', 'pc98', 'pc88', 'vgz', 'vgm', 's98']
 
-/** Dev only: lists the demo songs of the Furnace source checkout (served by the Vite dev server). */
+/** Lists the demo songs: the ones published with the app and, on the dev server, those of the Furnace source checkout. */
 export function DemoBrowser() {
   const player = getPlayer()
   const { fileName } = usePlayerState()
@@ -18,7 +18,7 @@ export function DemoBrowser() {
 
   useEffect(() => {
     let cancelled = false
-    fetch('/demo-index.json')
+    fetch(`${import.meta.env.BASE_URL}demo-index.json`)
       .then((res) => (res.ok ? (res.json() as Promise<DemoIndex>) : {}))
       .then((data) => {
         if (!cancelled) setIndex(data)
@@ -66,7 +66,7 @@ export function DemoBrowser() {
                     className={file === fileName ? 'is-current' : undefined}
                     data-menu-close
                     onClick={() =>
-                      void player.loadUrl(`/demos/${encodeURIComponent(category)}/${encodeURIComponent(file)}`, file)
+                      void player.loadUrl(`${import.meta.env.BASE_URL}demos/${encodeURIComponent(category)}/${encodeURIComponent(file)}`, file)
                     }
                   >
                     {file.replace(/\.[^.]+$/, '').replace(/_/g, ' ')}
@@ -77,7 +77,7 @@ export function DemoBrowser() {
           </details>
         ))}
       </div>
-      <p className="demo-note">Local dev only. Demo songs are © their authors (not GPL) and are not bundled.</p>
+      {import.meta.env.DEV && <p className="demo-note">Dev server: Furnace's demo songs are © their authors (not GPL) and are not bundled.</p>}
     </section>
   )
 }

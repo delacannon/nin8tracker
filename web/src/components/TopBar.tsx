@@ -89,11 +89,9 @@ export function TopBar({ onOpen }: { onOpen: () => void }) {
         <Menu label="File" disabled={!ready}>
           <FileMenu onOpen={onOpen} />
         </Menu>
-        {import.meta.env.DEV && (
-          <Menu label="Demos" disabled={!ready}>
-            <DemoBrowser />
-          </Menu>
-        )}
+        <Menu label="Demos" disabled={!ready}>
+          <DemoBrowser />
+        </Menu>
         <Menu label="Song" disabled={!song}>
           <SongPanel />
         </Menu>
